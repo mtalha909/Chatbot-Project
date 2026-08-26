@@ -1,4 +1,4 @@
-# Inkling — chatbot UI (React frontend)
+# Nexus chatbot UI (React frontend)
 
 This is the frontend-only piece of the chatbot project: a full chat interface
 with conversation history, streaming replies, a typing indicator, and a
@@ -30,7 +30,7 @@ Everything that needs a backend is mocked in one place so it's easy to find
 and replace:
 
 | Feature | Where it's mocked | What to do next |
-|---|---|---|
+|---|---|---
 | Voice input | `src/components/Composer.jsx` → `toggleMic` | Swap the `setTimeout` for a real recording + Whisper (or Gemini) transcription call |
 | Auth | not present | Add Clerk/Firebase around the whole app; `activeId`/conversations would then be scoped to the signed-in user |
 
