@@ -1,0 +1,117 @@
+.composer-wrap {
+  width: 100%;
+  max-width: calc(var(--col) + 32px);
+  margin: 0 auto;
+  padding: 8px 16px 16px;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  box-shadow: var(--shadow-composer);
+  transition: border-color 0.15s ease;
+}
+
+.composer:focus-within {
+  border-color: var(--border-strong);
+}
+
+.composer textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  max-height: 200px;
+  padding: 8px 6px;
+}
+
+.composer textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.mic-btn,
+.send-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mic-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mic-btn:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.mic-btn.on {
+  color: var(--danger);
+}
+
+.mic-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--danger);
+  opacity: 0;
+}
+
+.mic-btn.on .mic-ring {
+  animation: pulse 1.4s ease-out infinite;
+}
+
+.mic-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mic-btn .spin {
+  animation: spin 0.9s linear infinite;
+}
+
+.send-btn {
+  border: none;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.send-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.send-btn:not(:disabled):hover {
+  background: var(--accent-hover);
+}
+
+.hint,
+.voice-error {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 10px;
+  color: var(--text-faint);
+}
+
+.voice-error {
+  color: var(--danger);
+}

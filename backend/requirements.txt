@@ -1,0 +1,29 @@
+# Core backend
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+httpx==0.28.1
+
+# MongoDB — uses PyMongo's native async client (AsyncMongoClient), not
+# the older Motor library, which MongoDB is phasing out.
+pymongo>=4.15,<5.0
+
+# Needed for persisting conversations (identifies who a message belongs
+# to) and for REQUIRE_AUTH=true (verifies Clerk session JWTs)
+pyjwt[crypto]==2.10.1
+
+# Required by FastAPI to parse the uploaded audio file in the voice
+# transcription endpoint (UploadFile / File). Easy to forget — FastAPI
+# won't tell you it's missing until you actually hit that endpoint.
+python-multipart==0.0.20
+
+# ---- LLM providers: install only the one you're using ----
+# LLM_PROVIDER=openai
+# openai>=1.59.0   (check openai-python's changelog if you're on a major
+#                    version newer than 1.x — the chat.completions.create
+#                    streaming call in openai_provider.py targets the 1.x API)
+
+# LLM_PROVIDER=gemini
+google-genai>=2.0.0,<3.0.0
